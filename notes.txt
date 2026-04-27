@@ -1,0 +1,26 @@
+In CMake's target_link_libraries command, the PRIVATE keyword specifies the scope or visibility of the library dependency. Here's what it means in the context of target_link_libraries(MyQtProject PRIVATE Qt6::Widgets):
+
+Scope Keywords in target_link_libraries
+CMake uses three visibility keywords to control how dependencies propagate through your build graph:
+
+PRIVATE: The library (Qt6::Widgets here) is linked only to the specified target (MyQtProject). It does not propagate to other targets that depend on or link to MyQtProject. This is the most common and restrictive option—use it when the dependency is an implementation detail that consumers of your target don't need to know about.
+PUBLIC: The library is linked to the target and propagated to any targets that link to this one. Consumers inherit the dependency automatically.
+INTERFACE: The library is not linked to the target itself (it's not needed for building the target), but it is propagated to dependents. This is useful for header-only libraries or when defining interface requirements.
+
+
+Example Comparison
+target_link_libraries(MyQtProject PRIVATE Qt6::Widgets): Only MyQtProject links to Qt Widgets.
+target_link_libraries(MyQtProject PUBLIC Qt6::Widgets): MyQtProject links to Qt Widgets, and any target linking to MyQtProject will also link to Qt Widgets.
+If you're building an executable (not a library), PRIVATE is almost always correct for direct dependencies like this. If you have more context about your project's structure, I can refine this!
+
+
+
+-------------
+
+
+build with this command as the compiler is mingw
+
+cmake -G "MinGW Makefiles" ..
+
+
+Qt Resource Collection File (.qrc)
